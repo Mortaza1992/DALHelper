@@ -1,0 +1,25 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<!-- مشروع مولدات الشيفرة يعمل داخل المترجم كمحلل -->
+	<PropertyGroup>
+		<TargetFramework>netstandard2.0</TargetFramework>
+
+		<!-- رفع نسخة اللغة لان الافتراضي في هذا الهدف هو سبعة فاصلة ثلاثة -->
+		<LangVersion>latest</LangVersion>
+		<Nullable>enable</Nullable>
+
+		<AssemblyName>DBHelper.Generators</AssemblyName>
+		<RootNamespace>DBHelper.Generators</RootNamespace>
+
+		<!-- خصائص مطلوبة لمشاريع المولدات -->
+		<IsRoslynComponent>true</IsRoslynComponent>
+		<EnforceExtendedAnalyzerRules>true</EnforceExtendedAnalyzerRules>
+		<IsPackable>false</IsPackable>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<!-- حزمة المترجم بدون Workspaces لان الحزمة الشاملة تسبب تحذير مرجع Workspaces -->
+		<PackageReference Include="Microsoft.CodeAnalysis.CSharp" Version="4.12.0" PrivateAssets="all" />
+	</ItemGroup>
+
+</Project>

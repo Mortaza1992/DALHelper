@@ -1,0 +1,33 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>DALHelper.Abstractions</RootNamespace>
+    <AssemblyName>DALHelper.Abstractions</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- Lightweight, implementation-free logging contracts (ILogger, LogLevel, ...) - the
+         de-facto standard abstraction for .NET libraries, so consumers can plug in
+         whatever concrete logging framework (Serilog, NLog, Console, ...) their own
+         application already uses without this library taking a hard dependency on any of them. -->
+    <PackageReference Include="Microsoft.Extensions.Logging.Abstractions" Version="9.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- "internal" in this library suite means "internal to DALHelper as a whole", not
+         "internal to this one assembly" - registries, dependency-bundling records, and
+         concrete executer/connection-factory implementations are internal precisely so
+         they never appear in a consumer's IntelliSense, while still being reachable by
+         DALHelper.Core and every DALHelper.Providers.* assembly that needs them. -->
+    <InternalsVisibleTo Include="DALHelper.Core" />
+    <InternalsVisibleTo Include="DALHelper.Providers.SqlServer" />
+    <InternalsVisibleTo Include="DALHelper.Providers.MySql" />
+    <InternalsVisibleTo Include="DALHelper.Providers.PostgreSQL" />
+    <InternalsVisibleTo Include="DALHelper.Providers.Oracle" />
+  </ItemGroup>
+
+</Project>

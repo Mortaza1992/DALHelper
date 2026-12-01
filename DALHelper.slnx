@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="CRUD/CRUD.csproj" />
+  <Project Path="Generators/Generators.csproj" />
+</Solution>

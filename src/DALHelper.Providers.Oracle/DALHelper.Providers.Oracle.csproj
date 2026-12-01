@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>DALHelper.Providers.Oracle</RootNamespace>
+    <AssemblyName>DALHelper.Providers.Oracle</AssemblyName>
+    <!-- CA2255: هذه التجميعة تستخدم سمة تهيئة الموديول عمدا كنمط تسجيل ذاتي للمكتبة وليس بالسيناريو الذي يفترضه التحليل قمع هنا بدل قمعه بكل موضع لأن كل استخدام لهذه السمة بالمشروع يتبع نفس النمط المتعمد -->
+    <NoWarn>$(NoWarn);CA2255</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DALHelper.Abstractions\DALHelper.Abstractions.csproj" />
+    <ProjectReference Include="..\DALHelper.Core\DALHelper.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Oracle's official managed ADO.NET driver for .NET / .NET Core. -->
+    <PackageReference Include="Oracle.ManagedDataAccess.Core" Version="23.26.200" />
+  </ItemGroup>
+
+</Project>

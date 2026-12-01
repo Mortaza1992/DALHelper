@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>DALHelper.Providers.SqlServer</RootNamespace>
+    <AssemblyName>DALHelper.Providers.SqlServer</AssemblyName>
+    <!-- CA2255: هذه التجميعة تستخدم سمة تهيئة الموديول عمدا كنمط تسجيل ذاتي للمكتبة وليس بالسيناريو الذي يفترضه التحليل قمع هنا بدل قمعه بكل موضع لأن كل استخدام لهذه السمة بالمشروع يتبع نفس النمط المتعمد -->
+    <NoWarn>$(NoWarn);CA2255</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DALHelper.Abstractions\DALHelper.Abstractions.csproj" />
+    <ProjectReference Include="..\DALHelper.Core\DALHelper.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Modern, Microsoft-maintained SQL Server ADO.NET driver (successor to System.Data.SqlClient). -->
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.2" />
+  </ItemGroup>
+
+</Project>

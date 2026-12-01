@@ -1,0 +1,24 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net10.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>DALHelper.Providers.MySql</RootNamespace>
+    <AssemblyName>DALHelper.Providers.MySql</AssemblyName>
+    <!-- CA2255: هذه التجميعة تستخدم سمة تهيئة الموديول عمدا كنمط تسجيل ذاتي للمكتبة وليس بالسيناريو الذي يفترضه التحليل قمع هنا بدل قمعه بكل موضع لأن كل استخدام لهذه السمة بالمشروع يتبع نفس النمط المتعمد -->
+    <NoWarn>$(NoWarn);CA2255</NoWarn>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\DALHelper.Abstractions\DALHelper.Abstractions.csproj" />
+    <ProjectReference Include="..\DALHelper.Core\DALHelper.Core.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Community-maintained, fully-managed MySQL/MariaDB ADO.NET driver. -->
+    <PackageReference Include="MySqlConnector" Version="2.6.1" />
+  </ItemGroup>
+
+</Project>

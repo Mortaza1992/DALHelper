@@ -1,0 +1,29 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net10.0-windows</TargetFramework>
+    <UseWPF>true</UseWPF>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <RootNamespace>DALHelper.Benchmark.Wpf</RootNamespace>
+    <AssemblyName>DALHelper.Benchmark.Wpf</AssemblyName>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Dapper" Version="2.1.72" />
+    <PackageReference Include="Microsoft.Data.SqlClient" Version="7.0.2" />
+    <!-- داتاهيلبر أبستراكشنز وكور يعتمدان فقط على واجهة التسجيل لا على مزود تسجيل فعلي مثل هذا -->
+    <PackageReference Include="Microsoft.Extensions.Logging.Console" Version="9.0.0" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\..\src\DALHelper.Abstractions\DALHelper.Abstractions.csproj" />
+    <ProjectReference Include="..\..\src\DALHelper.Core\DALHelper.Core.csproj" />
+    <ProjectReference Include="..\..\src\DALHelper.Providers.SqlServer\DALHelper.Providers.SqlServer.csproj" />
+    <!-- هذا النمط بربط المولد كمحلل بدون مخرج تجميعة هو الأسلوب المعتاد لتشغيل مولد أثناء التطوير المحلي -->
+    <ProjectReference Include="..\..\src\DALHelper.SourceGenerator\DALHelper.SourceGenerator.csproj" OutputItemType="Analyzer" ReferenceOutputAssembly="false" />
+  </ItemGroup>
+
+</Project>
